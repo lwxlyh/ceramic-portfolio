@@ -1,0 +1,122 @@
+/* CSS Custom Properties */
+:root {
+  --color-bg: #f5f0e8;
+  --color-text: #8b7355;
+  --color-heading: #6b5b4f;
+  --color-divider: #d4c5b2;
+  --color-accent: #a08060;
+  --color-muted: #b0a090;
+  --color-card-bg: #faf7f2;
+
+  --font-zh: "Noto Serif SC", "Source Han Serif SC", "SimSun", "Songti SC",
+    serif;
+  --font-en: "Cormorant Garamond", "Georgia", "Times New Roman", serif;
+
+  --max-width: 1100px;
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 3rem;
+  --space-xl: 6rem;
+}
+
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-zh);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: 1.8;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4 {
+  color: var(--color-heading);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+h1 {
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  letter-spacing: 0.08em;
+}
+
+h2 {
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  letter-spacing: 0.06em;
+}
+
+h3 {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  letter-spacing: 0.04em;
+}
+
+p {
+  margin-bottom: var(--space-sm);
+  font-size: 0.95rem;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--color-heading);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Utility */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+.page-section {
+  padding: var(--space-xl) 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+/* Divider line */
+.divider {
+  width: 40px;
+  height: 1px;
+  background: var(--color-divider);
+  margin: var(--space-md) auto;
+  border: none;
+}
+
+/* Language-specific typography adjustments */
+:root[lang="en"] body {
+  font-family: var(--font-en);
+  font-size: 1.05rem;
+}

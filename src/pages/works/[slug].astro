@@ -1,0 +1,273 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+export async function getStaticPaths() {
+  const works = await getCollection("works");
+  return works.map((w) => ({ params: { slug: w.slug }, props: { work: w } }));
+}
+
+const { work } = Astro.props;
+const { title, year, technique, material, dimensions, images } = work.data;
+const hasImages = images.length > 0;
+---
+
+<BaseLayout>
+  <section class="page-section work-detail">
+    <div class="container">
+      <a href="/works/" class="back-link" data-i18n="works.backToList"></a>
+
+      <div class="work-carousel" id="carousel">
+        {hasImages ? (
+          <>
+            <div class="carousel-track" id="carousel-track">
+              {images.map((img, i) => (
+                <img src={img} alt={`${title} - ${i + 1}`} class="carousel-slide" />
+              ))}
+            </div>
+            <button class="carousel-arrow carousel-prev" id="carousel-prev" aria-label="上一张">‹</button>
+            <button class="carousel-arrow carousel-next" id="carousel-next" aria-label="下一张">›</button>
+            <div class="carousel-dots" id="carousel-dots">
+              {images.map((_, i) => (
+                <span class="carousel-dot" data-index={i}></span>
+              ))}
+            </div>
+          </>
+        ) : (
+          <div class="carousel-track">
+            <div class="carousel-placeholder">
+              <span class="placeholder-text">{title}</span>
+              <span class="placeholder-sub">照片即将上传</span>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div class="work-info">
+        <h1 class="work-title">{title}</h1>
+
+        <div class="work-meta">
+          <div class="meta-item">
+            <span class="meta-label" data-i18n="works.yearLabel"></span>
+            <span class="meta-value">{year}</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label" data-i18n="works.techniqueLabel"></span>
+            <span class="meta-value">{technique}</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label" data-i18n="works.materialLabel"></span>
+            <span class="meta-value">{material}</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label" data-i18n="works.dimensionsLabel"></span>
+            <span class="meta-value">{dimensions}</span>
+          </div>
+        </div>
+
+        <div class="work-description">
+          {work.body.trim()}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .work-detail {
+    padding-top: calc(60px + var(--space-xl));
+  }
+  .back-link {
+    display: inline-block;
+    font-size: 0.85rem;
+    color: var(--color-muted);
+    margin-bottom: var(--space-lg);
+    transition: color 0.3s ease;
+  }
+  .back-link:hover {
+    color: var(--color-heading);
+  }
+
+  /* Carousel */
+  .work-carousel {
+    position: relative;
+    margin-bottom: var(--space-lg);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .carousel-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    gap: 0;
+  }
+  .carousel-track::-webkit-scrollbar {
+    display: none;
+  }
+  .carousel-slide {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    max-height: 70vh;
+    object-fit: contain;
+    background: rgba(0,0,0,0.02);
+  }
+  .carousel-placeholder {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    aspect-ratio: 4 / 3;
+    background: linear-gradient(135deg, #e8ddd0, #ddd0c0);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+  }
+  .carousel-placeholder .placeholder-text {
+    color: #b0a090;
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+  }
+  .carousel-placeholder .placeholder-sub {
+    color: #c8b8a8;
+    font-size: 0.8rem;
+  }
+
+  /* Arrows */
+  .carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(245, 240, 232, 0.85);
+    border: 1px solid var(--color-divider);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.3rem;
+    color: var(--color-text);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 2;
+    line-height: 1;
+  }
+  .carousel-arrow:hover {
+    background: rgba(245, 240, 232, 1);
+    color: var(--color-heading);
+    border-color: var(--color-accent);
+  }
+  .carousel-prev {
+    left: 12px;
+  }
+  .carousel-next {
+    right: 12px;
+  }
+
+  /* Dots */
+  .carousel-dots {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 2;
+  }
+  .carousel-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(139, 115, 85, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .carousel-dot.active {
+    background: var(--color-heading);
+    border-color: var(--color-heading);
+  }
+
+  /* Info */
+  .work-info {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .work-title {
+    margin-bottom: var(--space-xs);
+  }
+  .work-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-sm) var(--space-lg);
+    margin: var(--space-md) 0;
+    padding: var(--space-md) 0;
+    border-top: 1px solid var(--color-divider);
+    border-bottom: 1px solid var(--color-divider);
+  }
+  .meta-label {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--color-muted);
+    letter-spacing: 0.08em;
+    margin-bottom: 2px;
+  }
+  .meta-value {
+    font-size: 0.9rem;
+    color: var(--color-text);
+  }
+  .work-description {
+    margin-top: var(--space-md);
+    font-size: 0.95rem;
+    line-height: 2;
+    white-space: pre-line;
+  }
+
+  /* Mobile: single column meta */
+  @media (max-width: 480px) {
+    .work-meta {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const track = document.getElementById("carousel-track") as HTMLElement;
+  const dots = document.querySelectorAll(".carousel-dot");
+  const prev = document.getElementById("carousel-prev");
+  const next = document.getElementById("carousel-next");
+
+  if (track && dots.length > 1) {
+    function updateDots() {
+      const index = Math.round(track.scrollLeft / track.clientWidth);
+      dots.forEach((d, i) => {
+        d.classList.toggle("active", i === index);
+      });
+    }
+
+    track.addEventListener("scroll", updateDots);
+
+    prev?.addEventListener("click", () => {
+      const slideWidth = track.clientWidth;
+      const index = Math.round(track.scrollLeft / slideWidth);
+      track.scrollTo({ left: (index - 1) * slideWidth, behavior: "smooth" });
+    });
+
+    next?.addEventListener("click", () => {
+      const slideWidth = track.clientWidth;
+      const index = Math.round(track.scrollLeft / slideWidth);
+      track.scrollTo({ left: (index + 1) * slideWidth, behavior: "smooth" });
+    });
+
+    dots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        const index = parseInt(dot.getAttribute("data-index") || "0");
+        track.scrollTo({ left: index * track.clientWidth, behavior: "smooth" });
+      });
+    });
+
+    updateDots();
+  }
+</script>
