@@ -2,7 +2,7 @@
 title: 器皿课创作1
 category: tableware
 year: 2026
-technique: 拉坯
+technique: 拉坯成型
 material: 陶
 dimensions: 尺寸不一
 images:

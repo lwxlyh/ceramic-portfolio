@@ -2,8 +2,8 @@
 title: 器皿课创作2
 category: tableware
 year: 2026
-technique: 钧瓷窑变
-material: 瓷
+technique: 拉坯成型
+material: 陶
 dimensions: 尺寸不一
 images:
   - /《器皿课创作2》/图片6.png

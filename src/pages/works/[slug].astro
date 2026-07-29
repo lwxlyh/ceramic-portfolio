@@ -22,7 +22,7 @@ const hasImages = images.length > 0;
           <>
             <div class="carousel-track" id="carousel-track">
               {images.map((img, i) => (
-                <img src={img} alt={`${title} - ${i + 1}`} class="carousel-slide" />
+                <img src={img} alt={`${title} - ${i + 1}`} class="carousel-slide" loading={i === 0 ? "eager" : "lazy"} />
               ))}
             </div>
             <button class="carousel-arrow carousel-prev" id="carousel-prev" aria-label="上一张">‹</button>
@@ -51,18 +51,24 @@ const hasImages = images.length > 0;
             <span class="meta-label" data-i18n="works.yearLabel"></span>
             <span class="meta-value">{year}</span>
           </div>
-          <div class="meta-item">
-            <span class="meta-label" data-i18n="works.techniqueLabel"></span>
-            <span class="meta-value">{technique}</span>
-          </div>
-          <div class="meta-item">
-            <span class="meta-label" data-i18n="works.materialLabel"></span>
-            <span class="meta-value">{material}</span>
-          </div>
-          <div class="meta-item">
-            <span class="meta-label" data-i18n="works.dimensionsLabel"></span>
-            <span class="meta-value">{dimensions}</span>
-          </div>
+          {technique && (
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="works.techniqueLabel"></span>
+              <span class="meta-value">{technique}</span>
+            </div>
+          )}
+          {material && (
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="works.materialLabel"></span>
+              <span class="meta-value">{material}</span>
+            </div>
+          )}
+          {dimensions && (
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="works.dimensionsLabel"></span>
+              <span class="meta-value">{dimensions}</span>
+            </div>
+          )}
         </div>
 
         <div class="work-description">

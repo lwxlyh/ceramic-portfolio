@@ -2,7 +2,7 @@
 title: 远岫
 category: art
 year: 2026
-technique: 陶艺
+technique: 拉坯成型
 material: 陶
 dimensions: 长37×宽37×高26 cm
 images:

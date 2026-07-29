@@ -1,7 +1,6 @@
 ---
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
-import { t } from "../i18n/translations";
 import "../styles/global.css";
 ---
 
@@ -11,10 +10,9 @@ import "../styles/global.css";
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>林雯曦 · 陶瓷作品集</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Serif+SC:wght@400;500&display=swap"
+      href="https://fonts.loli.net/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Serif+SC:wght@400;500&display=swap"
       rel="stylesheet"
     />
   </head>
@@ -24,15 +22,39 @@ import "../styles/global.css";
       <slot />
     </main>
     <Footer />
+    <script>
+      import { t } from "../i18n/translations";
+
+      const LANG_KEY = "site-lang";
+      type Lang = keyof typeof t;
+
+      function getLang(): Lang {
+        const saved = localStorage.getItem(LANG_KEY);
+        if (saved === "en" || saved === "zh") return saved;
+        return "zh";
+      }
+
+      function setLang(lang: Lang) {
+        localStorage.setItem(LANG_KEY, lang);
+        applyLang(lang);
+      }
+
+      function applyLang(lang: Lang) {
+        document.documentElement.lang = lang;
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n")!;
+          const value = key.split(".").reduce((obj: any, k: string) => obj?.[k], t[lang]);
+          if (value) el.textContent = value;
+        });
+      }
+
+      const lang = getLang();
+      applyLang(lang);
+
+      (window as any).__toggleLang = () => {
+        const next = getLang() === "zh" ? "en" : "zh";
+        setLang(next);
+      };
+    </script>
   </body>
 </html>
-
-<script>
-  import { t } from "../i18n/translations";
-
-  document.querySelectorAll("[data-i18n]").forEach((el) => {
-    const key = el.getAttribute("data-i18n")!;
-    const value = key.split(".").reduce((obj: any, k: string) => obj?.[k], t);
-    if (value) el.textContent = value;
-  });
-</script>

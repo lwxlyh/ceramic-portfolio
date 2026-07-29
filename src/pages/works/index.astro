@@ -16,22 +16,6 @@ const art = works.filter((w) => w.data.category === "art");
       <h1 class="page-title" data-i18n="works.title"></h1>
       <hr class="divider" />
 
-      {tableware.length > 0 && (
-        <div class="category-section">
-          <h2 class="category-title" data-i18n="works.tableware"></h2>
-          <div class="work-grid">
-            {tableware.map((w) => (
-              <WorkCard
-                slug={w.slug}
-                title={w.data.title}
-                year={w.data.year}
-                thumbnail={w.data.images[0]}
-              />
-            ))}
-          </div>
-        </div>
-      )}
-
       {art.length > 0 && (
         <div class="category-section">
           <h2 class="category-title" data-i18n="works.art"></h2>
@@ -41,7 +25,23 @@ const art = works.filter((w) => w.data.category === "art");
                 slug={w.slug}
                 title={w.data.title}
                 year={w.data.year}
-                thumbnail={w.data.images[0]}
+                images={w.data.images}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+
+      {tableware.length > 0 && (
+        <div class="category-section">
+          <h2 class="category-title" data-i18n="works.tableware"></h2>
+          <div class="work-grid">
+            {tableware.map((w) => (
+              <WorkCard
+                slug={w.slug}
+                title={w.data.title}
+                year={w.data.year}
+                images={w.data.images}
               />
             ))}
           </div>

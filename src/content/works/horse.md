@@ -2,13 +2,13 @@
 title: 马
 category: art
 year: 2026
-technique: 雕塑
+technique: 陶塑
 material: 陶
 dimensions: 尺寸不一
 images:
-  - /《马》/图片1.png
-  - /《马》/图片2.png
   - /《马》/图片3.png
+  - /《马》/图片2.png
+  - /《马》/图片1.png
 order: 7
 ---
 

@@ -1,6 +1,6 @@
 <footer class="footer">
   <hr class="divider" />
-  <p class="footer-text" data-i18n="footer.copyright"></p>
+  <p class="footer-text">&copy; <span id="footer-year"></span> Lin Wenxi. All rights reserved.</p>
 </footer>
 
 <style>
@@ -13,4 +13,8 @@
     color: var(--color-muted);
   }
 </style>
+
+<script>
+  document.getElementById("footer-year")!.textContent = String(new Date().getFullYear());
+</script>
 
